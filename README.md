@@ -1,24 +1,12 @@
-# Riff ⚡
+# Riff
 
-> **A mixed-media microblogging and social discourse platform.**  
-> Text takes, photo drops, short video clips, and quote remixes in one unified timeline.
+Flutter UI prototype exploring a mixed-media social feed (text posts, photo drops, short video cards, quote remixes, and a dual-identity composer).
 
----
+## Current Status
 
-## Overview
+This repository is a frontend prototype using in-memory Riverpod providers (`lib/shared/services/riff_service.dart`). It does not include a backend, authentication service, persistent database, or live media uploads.
 
-Most platforms force you into a single medium. If you have a quick text take, you shouldn't have to record a video. If you took photos, you shouldn't be locked into a text-only feed.
-
-**Riff unites multiple formats into a single, clean timeline:**
-
-- **Text Takes**: Rapid microblogging, rants, and observations with high-contrast typography.
-- **Photo Drops**: Multi-image galleries and photo carousels.
-- **Short Video Clips**: Fast-loading vertical video clips.
-- **Riff On This (Remixing)**: Quote any post with your own take or video response.
-- **Dual Identity**: Switch between your **Verified Handle** (`@username`) and your **Mask Alias** (`@masked_alias`) on a post-by-post basis.
-- **Thread Discussions**: Nested discussion threads with multi-level replies.
-
----
+Also note that `pubspec.yaml` declares `assets/images/`, which is not currently committed in the repository. Add placeholder or local images under `assets/images/` (or update `pubspec.yaml`) before building.
 
 ## Project Structure
 
@@ -26,58 +14,36 @@ Most platforms force you into a single medium. If you have a quick text take, yo
 riff/
 ├── lib/
 │   ├── core/
-│   │   ├── navigation/     # App shell, GoRouter & bottom tabs
-│   │   ├── theme/          # Dark canvas, neon accent palette, typography
+│   │   ├── navigation/     # App shell, GoRouter, bottom tabs
+│   │   ├── theme/          # Dark canvas, accent palette, typography
 │   │   └── widgets/        # Responsive desktop/mobile viewport wrapper
 │   ├── features/
-│   │   ├── compose/        # 3-format creator (Text, Photos, Video) + Identity slider
-│   │   ├── explore/        # Trending topics, hashtags, and viral audio tracks
-│   │   ├── feed/           # Timeline feed with dynamic post cards & thread sheets
-│   │   ├── inbox/          # Remix notifications, likes, and activity
-│   │   └── profile/        # Verified grid & private Mask Vault
+│   │   ├── compose/        # Creator UI (text, photos, video) and identity toggle
+│   │   ├── explore/        # Explore UI with sample topics and hashtags
+│   │   ├── feed/           # Timeline feed, post cards, thread sheets
+│   │   ├── inbox/          # Sample notifications and activity UI
+│   │   └── profile/        # Profile grid and mock mask vault
 │   └── shared/
 │       ├── models/         # RiffModel, RiffQuote, CommentModel
-│       └── services/       # Riverpod state management & feed streams
-├── web/                    # Web client & PWA configuration
+│       └── services/       # In-memory Riverpod NotifierProvider state
+├── web/                    # Web client and PWA configuration
 └── test/                   # Unit and widget tests
 ```
 
----
-
 ## Getting Started
 
-### Prerequisites
-- Flutter SDK (3.24+)
-- Chrome (for web testing) or an Android/iOS emulator
-
-### Installation
+Prerequisites: Flutter SDK (3.24+), plus Chrome for web testing or an Android/iOS emulator.
 
 ```bash
-# Clone the repository
 git clone https://github.com/Amirtheshwaran/riff.git
 cd riff
-
-# Install dependencies
 flutter pub get
-
-# Run tests
 flutter test
-
-# Run on Web
 flutter run -d chrome
-
-# Run on Mobile (connected device)
-flutter run
 ```
 
----
-
-## Web Build
-
-Riff includes responsive layout support and PWA configuration out of the box:
+To build the static web bundle:
 
 ```bash
 flutter build web --release
 ```
-
-The output in `build/web` can be deployed directly to Firebase Hosting, Vercel, or any static host.
